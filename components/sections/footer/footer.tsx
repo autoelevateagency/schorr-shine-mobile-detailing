@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactElement } from "react";
 import type { Dictionary } from "@/data/dictionary";
 
@@ -6,12 +7,20 @@ type FooterProps = {
 };
 
 export const Footer = ({ dictionary }: FooterProps): ReactElement => {
-  const { footer, contact } = dictionary;
+  const { brandAlt, footer, contact } = dictionary;
 
   return (
     <footer>
       <div className="wrap">
-        <div className="footer-logo">{footer.logo}</div>
+        <a href="#" className="footer-logo" aria-label={brandAlt}>
+          <Image
+            src="/assets/logo/schorr-shine-logo.png"
+            alt={brandAlt}
+            width={560}
+            height={140}
+            className="footer-logo-img"
+          />
+        </a>
         <div className="footer-links">
           <a href="#">{footer.instagram}</a>
           <a href={contact.phoneHref}>{contact.phoneValue}</a>

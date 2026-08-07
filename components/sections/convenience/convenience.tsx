@@ -14,13 +14,13 @@ export const Convenience = ({
     <section className="convenience" aria-label={convenience.eyebrow}>
       <div className="conv-visual" aria-hidden="true">
         <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
-          <circle cx="300" cy="300" r="4" fill="#F8F8F8" />
+          <circle cx="300" cy="300" r="4" fill="#035fda" />
           <circle
             className="ring"
             cx="300"
             cy="300"
             r="60"
-            stroke="rgba(248,248,248,.35)"
+            stroke="rgba(3,95,218,.45)"
             fill="none"
             strokeWidth="1"
           />
@@ -29,7 +29,7 @@ export const Convenience = ({
             cx="300"
             cy="300"
             r="130"
-            stroke="rgba(248,248,248,.22)"
+            stroke="rgba(3,95,218,.28)"
             fill="none"
             strokeWidth="1"
           />
@@ -38,7 +38,7 @@ export const Convenience = ({
             cx="300"
             cy="300"
             r="200"
-            stroke="rgba(248,248,248,.14)"
+            stroke="rgba(3,95,218,.18)"
             fill="none"
             strokeWidth="1"
           />
@@ -47,7 +47,7 @@ export const Convenience = ({
             cx="300"
             cy="300"
             r="270"
-            stroke="rgba(248,248,248,.08)"
+            stroke="rgba(3,95,218,.1)"
             fill="none"
             strokeWidth="1"
           />

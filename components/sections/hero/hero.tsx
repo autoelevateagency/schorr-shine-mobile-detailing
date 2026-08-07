@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { BrandMark } from "@/components/brand-mark/brand-mark";
 import type { Dictionary } from "@/data/dictionary";
 import { heroBackground } from "@/data/showcase";
 
@@ -32,8 +33,13 @@ export const Hero = ({ dictionary }: HeroProps): ReactElement => {
           <span>{hero.eyebrowSecondary}</span>
         </p>
         <h1 className="hero-title">
-          <span id="heroLine1">{hero.line1}</span>
-          <span id="heroLine2">{hero.line2}</span>
+          <BrandMark
+            line1={hero.line1}
+            line2={hero.line2}
+            line1Id="heroLine1"
+            line2Id="heroLine2"
+            className="hero-brand"
+          />
         </h1>
         <p className="hero-sub">{hero.sub}</p>
         <div className="hero-actions">

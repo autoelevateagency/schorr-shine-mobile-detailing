@@ -1,7 +1,9 @@
 export type Locale = "EN" | "UR";
 
 export type Dictionary = {
-  brand: string;
+  brandLine1: string;
+  brandLine2: string;
+  brandAlt: string;
   nav: {
     services: string;
     work: string;
@@ -74,7 +76,8 @@ export type Dictionary = {
     button: string;
   };
   footer: {
-    logo: string;
+    line1: string;
+    line2: string;
     instagram: string;
     location: string;
     copyright: string;
@@ -83,7 +86,9 @@ export type Dictionary = {
 };
 
 const en: Dictionary = {
-  brand: "SCHORR SHINE",
+  brandLine1: "SCHORR",
+  brandLine2: "SHINE",
+  brandAlt: "Schorr Shine Detailing",
   nav: {
     services: "Services",
     work: "Work",
@@ -183,7 +188,8 @@ const en: Dictionary = {
     button: "Schedule Appointment",
   },
   footer: {
-    logo: "SCHORR\nSHINE",
+    line1: "SCHORR",
+    line2: "SHINE",
     instagram: "Instagram",
     location: "Guilderland, NY",
     copyright: "© 2026 Schorr Shine. All rights reserved.",
