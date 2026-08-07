@@ -6,7 +6,7 @@ type NavProps = {
 };
 
 export const Nav = ({ dictionary }: NavProps): ReactElement => {
-  const { brand, nav } = dictionary;
+  const { brand, nav, contact } = dictionary;
 
   return (
     <nav className="nav" id="nav" aria-label={nav.ariaLabel}>
@@ -15,7 +15,7 @@ export const Nav = ({ dictionary }: NavProps): ReactElement => {
         <a href="#services">{nav.services}</a>
         <a href="#showcase">{nav.work}</a>
         <a href="#contact">{nav.contact}</a>
-        <a href="#cta" className="btn-outline">
+        <a href={contact.phoneHref} className="btn-outline">
           {nav.bookNow}
         </a>
       </div>

@@ -7,6 +7,11 @@ export type ShowcasePanel = {
   media: ShowcaseMedia;
 };
 
+export const heroBackground = {
+  src: "/assets/vid-03.mp4",
+  poster: "/assets/img-11.jpg",
+} as const;
+
 export const ctaBackground = {
   src: "/assets/vid-01.mp4",
   poster: "/assets/img-07.jpg",

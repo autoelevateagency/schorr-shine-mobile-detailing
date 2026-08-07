@@ -44,7 +44,29 @@ export const useSchorrAnimations = (): void => {
           });
         }
 
-        const heroShift = isMobile ? "3vw" : "6vw";
+        const heroShift = isMobile ? "2vw" : "5vw";
+
+        gsap.fromTo(
+          ".hero-video",
+          { scale: 1.14 },
+          {
+            scale: 1.05,
+            duration: 2.4,
+            ease: "power2.out",
+          },
+        );
+
+        gsap.from(
+          [".hero-meta", "#heroLine1", "#heroLine2", ".hero-sub", ".hero-actions"],
+          {
+            opacity: 0,
+            y: isMobile ? 28 : 40,
+            duration: 1.1,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 0.15,
+          },
+        );
 
         gsap.to("#heroLine1", {
           x: `-${heroShift}`,
@@ -69,11 +91,10 @@ export const useSchorrAnimations = (): void => {
         });
 
         gsap.fromTo(
-          "#heroCar",
-          { opacity: 0.9, scale: 1 },
+          "#heroMedia",
+          { scale: 1 },
           {
-            opacity: 0.35,
-            scale: isMobile ? 1.04 : 1.08,
+            scale: isMobile ? 1.08 : 1.14,
             ease: "none",
             scrollTrigger: {
               trigger: ".hero",

@@ -36,6 +36,9 @@ export type Dictionary = {
     }>;
   };
   testimonials: {
+    eyebrow: string;
+    title: string;
+    ariaLabel: string;
     items: Array<{
       text: string;
       name: string;
@@ -93,9 +96,9 @@ const en: Dictionary = {
     eyebrowSecondary: "Guilderland, New York",
     line1: "SCHORR",
     line2: "SHINE",
-    sub: "Helping car enthusiasts keep their vehicle shining — full-service mobile detailing, brought directly to your driveway.",
+    sub: "Showroom-level detailing, delivered to your driveway.",
     bookCta: "Book Your Detail",
-    seeWork: "See Our Work ↓",
+    seeWork: "See Our Work",
   },
   services: {
     label: "SERVICES",
@@ -132,6 +135,9 @@ const en: Dictionary = {
     ],
   },
   testimonials: {
+    eyebrow: "Testimonials",
+    title: "Word on the finish.",
+    ariaLabel: "Testimonials",
     items: [
       {
         text: "I was extremely impressed with both the quality of the work and the price.",

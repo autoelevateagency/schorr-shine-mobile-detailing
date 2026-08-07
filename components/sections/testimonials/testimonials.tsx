@@ -14,8 +14,12 @@ export const Testimonials = ({
     <section
       className="testimonial-pin"
       id="testimonialPin"
-      aria-label="Testimonials"
+      aria-label={testimonials.ariaLabel}
     >
+      <div className="testimonial-heading">
+        <p className="eyebrow">{testimonials.eyebrow}</p>
+        <h2>{testimonials.title}</h2>
+      </div>
       <div className="quote-mark" aria-hidden="true">
         &quot;
       </div>
