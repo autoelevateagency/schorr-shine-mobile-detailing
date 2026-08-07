@@ -4,12 +4,12 @@
   --bg: #000000;
   --surface: #0a0a0a;
   --white: #ffffff;
-  --brand: #035fda;
-  --brand-soft: rgba(3, 95, 218, 0.16);
-  --brand-glow: rgba(3, 95, 218, 0.45);
+  --brand: #0360db;
+  --brand-soft: rgba(3, 96, 219, 0.16);
+  --brand-glow: rgba(3, 96, 219, 0.45);
   --gray: #a7a7a7;
   --border: rgba(255, 255, 255, 0.08);
-  --border-brand: rgba(3, 95, 218, 0.35);
+  --border-brand: rgba(3, 96, 219, 0.45);
   --font-display: var(--font-bricolage);
   --font-body: var(--font-inter);
 }
@@ -88,7 +88,7 @@ h3,
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gray);
+  color: var(--brand);
   font-weight: 500;
 }
 
@@ -473,7 +473,7 @@ section {
 
 .service-num {
   font-size: 13px;
-  color: var(--gray);
+  color: var(--brand);
   font-variant-numeric: tabular-nums;
 }
 
@@ -655,7 +655,7 @@ section {
 
 .quote-name {
   margin-top: 26px;
-  color: var(--gray);
+  color: var(--brand);
   font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -749,6 +749,10 @@ section {
   font-weight: 500;
   font-size: clamp(18px, 2.4vw, 28px);
   letter-spacing: -0.01em;
+}
+
+.contact-row .value a:hover {
+  color: var(--brand);
 }
 
 .contact-row .value small {

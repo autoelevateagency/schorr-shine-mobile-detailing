@@ -25,7 +25,7 @@ export const Cta = ({ dictionary }: CtaProps): ReactElement => {
       <div className="wrap cta-content">
         <h2>{cta.title}</h2>
         <p>{cta.subtitle}</p>
-        <a href={`mailto:${contact.emailValue}`} className="btn-outline">
+        <a href={contact.phoneHref} className="btn-solid">
           {cta.button}
         </a>
       </div>
