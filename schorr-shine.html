@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Schorr Shine — Premium Mobile Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --bg:#050505;
+    --surface:#111111;
+    --white:#F8F8F8;
+    --gray:#A7A7A7;
+    --border:rgba(255,255,255,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--bg);}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--white);color:var(--bg);}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:0.92;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gray);
+    font-weight:500;
+  }
+  .wrap{max-width:1400px;margin:0 auto;padding:0 32px;}
+  @media(max-width:768px){.wrap{padding:0 22px;}}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+
+  /* ---------- grain overlay ---------- */
+  .grain{
+    position:fixed;inset:0;z-index:998;pointer-events:none;
+    opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
+    background-size:200px 200px;
+    animation:grainMove 8s steps(6) infinite;
+  }
+  @keyframes grainMove{
+    0%{transform:translate(0,0)}20%{transform:translate(-2%,-2%)}40%{transform:translate(2%,2%)}60%{transform:translate(-1%,1%)}80%{transform:translate(1%,-1%)}100%{transform:translate(0,0)}
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:900;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 32px;
+    transition:background .5s ease, padding .5s ease, border-color .5s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.solid{
+    background:rgba(5,5,5,.85);
+    backdrop-filter:blur(14px);
+    padding:16px 32px;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.02em;}
+  .nav-links{display:flex;align-items:center;gap:40px;}
+  .nav-links a{font-size:13px;color:var(--gray);transition:color .3s;position:relative;}
+  .nav-links a:hover{color:var(--white);}
+  .btn-outline{
+    border:1px solid rgba(255,255,255,.35);
+    padding:11px 24px;
+    font-size:12px;letter-spacing:.05em;
+    border-radius:999px;
+    transition:background .35s ease, color .35s ease, border-color .35s;
+    white-space:nowrap;
+  }
+  .btn-outline:hover{background:var(--white);color:var(--bg);border-color:var(--white);}
+  @media(max-width:860px){
+    .nav-links a:not(.btn-outline){display:none;}
+    .nav{padding:20px 22px;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100svh;min-height:640px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;background:var(--bg);
+  }
+  .hero-car{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    opacity:.9;
+  }
+  .hero-car svg{width:min(1400px,150vw);height:auto;}
+  .hero-top{position:absolute;top:110px;left:0;right:0;text-align:center;}
+  .hero-content{position:relative;z-index:5;padding:0 32px 70px;text-align:center;}
+  .hero-title{
+    font-size:clamp(52px,12vw,168px);
+    text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;
+    letter-spacing:-0.03em;
+  }
+  .hero-title span:nth-child(2){align-self:flex-end;margin-right:2vw;margin-top:-1vw;}
+  .hero-sub{max-width:520px;margin:26px auto 34px;color:var(--gray);font-size:15px;}
+  .hero-actions{display:flex;flex-direction:column;align-items:center;gap:22px;}
+  .see-work{font-size:13px;color:var(--gray);display:inline-flex;align-items:center;gap:6px;transition:color .3s;}
+  .see-work:hover{color:var(--white);}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;}
+  .scroll-line{width:1px;height:44px;background:linear-gradient(var(--gray),transparent);margin:0 auto;animation:scrollPulse 2s ease-in-out infinite;}
+  @keyframes scrollPulse{0%,100%{opacity:.2}50%{opacity:1}}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;}
+  .section-pad{padding:150px 0;}
+  @media(max-width:768px){.section-pad{padding:100px 0;}}
+
+  /* ---------- services ---------- */
+  .services{border-top:1px solid var(--border);}
+  .services-grid{display:flex;gap:60px;}
+  .services-label{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:clamp(38px,6vw,72px);letter-spacing:-0.02em;
+    color:var(--gray);opacity:.5;flex-shrink:0;
+  }
+  .services-list{flex:1;}
+  .service-row{
+    display:grid;grid-template-columns:70px 1fr auto;align-items:center;
+    gap:24px;padding:44px 0;border-bottom:1px solid var(--border);
+    position:relative;overflow:hidden;cursor:pointer;
+  }
+  .service-row:first-child{border-top:1px solid var(--border);}
+  .service-num{font-size:13px;color:var(--gray);font-variant-numeric:tabular-nums;}
+  .service-name{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:600;
+    font-size:clamp(26px,4.5vw,54px);letter-spacing:-0.02em;
+    transition:transform .5s cubic-bezier(.16,1,.3,1);
+  }
+  .service-row:hover .service-name{transform:translateX(14px);}
+  .service-desc{font-size:13px;color:var(--gray);max-width:220px;text-align:right;}
+  @media(max-width:860px){
+    .services-grid{gap:26px;}
+    .services-label{font-size:28px;}
+    .service-row{grid-template-columns:44px 1fr;row-gap:8px;}
+    .service-desc{grid-column:2;text-align:left;max-width:100%;}
+  }
+
+  /* ---------- showcase (horizontal) ---------- */
+  .showcase-pin{height:100vh;overflow:hidden;position:relative;background:var(--surface);}
+  .showcase-track{display:flex;height:100%;width:max-content;}
+  .showcase-panel{
+    position:relative;height:100%;width:100vw;flex-shrink:0;
+    display:flex;align-items:flex-end;
+    border-right:1px solid var(--border);
+    overflow:hidden;
+  }
+  .showcase-panel .panel-art{position:absolute;inset:0;}
+  .showcase-panel .panel-caption{position:relative;z-index:2;padding:44px;}
+  .showcase-panel .panel-caption .eyebrow{margin-bottom:8px;}
+  .showcase-panel .panel-caption h3{font-size:clamp(28px,4vw,46px);}
+  .showcase-intro{
+    width:60vw;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;
+    padding:0 60px;border-right:1px solid var(--border);
+  }
+  @media(max-width:768px){
+    .showcase-intro{width:88vw;padding:0 24px;}
+    .showcase-panel{width:92vw;}
+  }
+
+  /* ---------- testimonials ---------- */
+  .testimonial-pin{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg);}
+  .quote-mark{
+    position:absolute;top:8%;left:50%;transform:translateX(-50%);
+    font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(120px,22vw,320px);
+    color:var(--surface);font-weight:800;user-select:none;line-height:1;
+  }
+  .quote-stack{position:relative;max-width:880px;padding:0 32px;text-align:center;}
+  .quote-item{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;
+  }
+  .quote-item.active{position:relative;opacity:1;}
+  .quote-text{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(22px,4vw,42px);letter-spacing:-0.01em;}
+  .quote-name{margin-top:26px;color:var(--gray);font-size:13px;letter-spacing:.05em;text-transform:uppercase;}
+
+  /* ---------- mobile convenience ---------- */
+  .convenience{
+    position:relative;background:var(--surface);border-top:1px solid var(--border);
+    display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;
+  }
+  .conv-visual{
+    position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 60%, #161616 0%, #050505 70%);
+  }
+  .conv-visual svg{position:absolute;inset:0;width:100%;height:100%;}
+  .conv-copy{padding:120px 60px;display:flex;flex-direction:column;justify-content:center;}
+  .conv-copy h2{font-size:clamp(44px,6vw,86px);}
+  .conv-copy p{color:var(--gray);max-width:400px;margin-top:24px;font-size:15px;}
+  .conv-label{margin-top:44px;display:flex;align-items:center;gap:12px;}
+  .conv-label .dot{width:7px;height:7px;border-radius:50%;background:var(--white);}
+  @media(max-width:900px){
+    .convenience{grid-template-columns:1fr;}
+    .conv-visual{height:60vh;}
+    .conv-copy{padding:70px 24px;}
+  }
+
+  /* ---------- contact ---------- */
+  .contact{border-top:1px solid var(--border);}
+  .contact h2{font-size:clamp(44px,7vw,92px);margin-bottom:70px;}
+  .contact-row{
+    display:grid;grid-template-columns:200px 1fr;gap:20px;
+    padding:34px 0;border-top:1px solid var(--border);
+    align-items:baseline;
+  }
+  .contact-row:last-child{border-bottom:1px solid var(--border);}
+  .contact-row .eyebrow{padding-top:2px;}
+  .contact-row .value{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(18px,2.4vw,28px);letter-spacing:-0.01em;}
+  .contact-row .value small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;color:var(--gray);margin-top:6px;letter-spacing:0;}
+  @media(max-width:700px){.contact-row{grid-template-columns:1fr;gap:8px;}}
+
+  /* ---------- booking cta ---------- */
+  .cta{
+    padding:200px 0;text-align:center;border-top:1px solid var(--border);
+  }
+  .cta h2{font-size:clamp(48px,10vw,140px);text-transform:uppercase;}
+  .cta p{color:var(--gray);margin:28px 0 44px;font-size:15px;}
+  @media(max-width:768px){.cta{padding:120px 0;}}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--border);padding:90px 0 40px;}
+  .footer-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(44px,9vw,110px);line-height:.9;}
+  .footer-links{
+    display:flex;flex-wrap:wrap;gap:32px;margin:60px 0 90px;
+    padding-top:30px;border-top:1px solid var(--border);
+  }
+  .footer-links a{font-size:13px;color:var(--gray);transition:color .3s;}
+  .footer-links a:hover{color:var(--white);}
+  .footer-bottom{display:flex;justify-content:space-between;color:var(--gray);font-size:12px;flex-wrap:wrap;gap:10px;}
+
+  .reveal{overflow:hidden;}
+  .reveal-inner{display:inline-block;transform:translateY(110%);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">SCHORR SHINE</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#showcase">Work</a>
+    <a href="#contact">Contact</a>
+    <a href="#cta" class="btn-outline">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top">
+    <p class="eyebrow">Premium Mobile Detailing</p>
+    <p class="eyebrow" style="margin-top:4px;">Guilderland, New York</p>
+  </div>
+
+  <div class="hero-car" id="heroCar">
+    <svg viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="carPath" d="M40 300 C40 260 90 250 140 248 C170 210 230 168 320 160 C400 152 470 152 540 160 C620 128 760 118 860 138 C940 154 990 190 1030 236 C1080 240 1130 252 1150 288 L1150 320 L40 320 Z"
+        stroke="rgba(248,248,248,0.5)" stroke-width="1.4" fill="rgba(255,255,255,0.02)"/>
+      <circle cx="270" cy="322" r="46" stroke="rgba(248,248,248,0.5)" stroke-width="1.4" fill="none"/>
+      <circle cx="270" cy="322" r="16" stroke="rgba(248,248,248,0.3)" stroke-width="1" fill="none"/>
+      <circle cx="930" cy="322" r="46" stroke="rgba(248,248,248,0.5)" stroke-width="1.4" fill="none"/>
+      <circle cx="930" cy="322" r="16" stroke="rgba(248,248,248,0.3)" stroke-width="1" fill="none"/>
+      <line x1="480" y1="170" x2="500" y2="235" stroke="rgba(248,248,248,0.25)" stroke-width="1"/>
+      <line x1="720" y1="155" x2="700" y2="235" stroke="rgba(248,248,248,0.25)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span id="heroLine1">SCHORR</span>
+      <span id="heroLine2">SHINE</span>
+    </h1>
+    <p class="hero-sub">Helping car enthusiasts keep their vehicle shining — full-service mobile detailing, brought directly to your driveway.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-outline">Book Your Detail</a>
+      <a href="#showcase" class="see-work">See Our Work ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="scroll-line"></div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section-pad" id="services">
+  <div class="wrap services-grid">
+    <div class="services-label">SERVICES</div>
+    <div class="services-list">
+
+      <div class="service-row">
+        <span class="service-num">01</span>
+        <h3 class="service-name">Interior Detailing</h3>
+        <p class="service-desc">Deep extraction, leather conditioning, every panel by hand.</p>
+      </div>
+
+      <div class="service-row">
+        <span class="service-num">02</span>
+        <h3 class="service-name">Exterior Detail</h3>
+        <p class="service-desc">Foam wash, clay treatment, and a finish that holds a reflection.</p>
+      </div>
+
+      <div class="service-row">
+        <span class="service-num">03</span>
+        <h3 class="service-name">Paint Protection</h3>
+        <p class="service-desc">Ceramic coatings and sealants built for the long term.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase-pin" id="showcase">
+  <div class="showcase-track" id="showcaseTrack">
+
+    <div class="showcase-intro">
+      <p class="eyebrow">Selected Work</p>
+      <h2 style="font-size:clamp(34px,5vw,64px);margin-top:14px;">The finish<br>speaks first.</h2>
+      <p style="color:var(--gray);margin-top:20px;max-width:360px;font-size:14px;">Scroll to move through the gallery — every detail, before and after.</p>
+    </div>
+
+    <div class="showcase-panel">
+      <div class="panel-art" style="background:radial-gradient(ellipse at 70% 30%, #1c1c1c, #050505 75%);"></div>
+      <div class="panel-caption"><p class="eyebrow">01 — Before</p><h3>Where it starts.</h3></div>
+    </div>
+
+    <div class="showcase-panel">
+      <div class="panel-art" style="background:radial-gradient(ellipse at 30% 70%, #1f1f1f, #050505 70%);"></div>
+      <div class="panel-caption"><p class="eyebrow">02 — After</p><h3>Where it ends up.</h3></div>
+    </div>
+
+    <div class="showcase-panel">
+      <div class="panel-art" style="background:linear-gradient(120deg,#151515,#050505 60%);"></div>
+      <div class="panel-caption"><p class="eyebrow">03 — Interior</p><h3>Every stitch, restored.</h3></div>
+    </div>
+
+    <div class="showcase-panel">
+      <div class="panel-art" style="background:radial-gradient(circle at 50% 40%, #1a1a1a, #050505 75%);"></div>
+      <div class="panel-caption"><p class="eyebrow">04 — Foam Wash</p><h3>The first pass.</h3></div>
+    </div>
+
+    <div class="showcase-panel">
+      <div class="panel-art" style="background:linear-gradient(200deg,#181818,#050505 65%);"></div>
+      <div class="panel-caption"><p class="eyebrow">05 — Paint Reflection</p><h3>Mirror-deep gloss.</h3></div>
+    </div>
+
+    <div class="showcase-panel" style="border-right:none;">
+      <div class="panel-art" style="background:radial-gradient(ellipse at 60% 50%, #1e1e1e, #050505 72%);"></div>
+      <div class="panel-caption"><p class="eyebrow">06 — Luxury Finish</p><h3>Showroom, at home.</h3></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-pin" id="testimonialPin">
+  <div class="quote-mark">"</div>
+  <div class="quote-stack" id="quoteStack">
+    <div class="quote-item active">
+      <p class="quote-text">I was extremely impressed with both the quality of the work and the price.</p>
+      <p class="quote-name">— Verified Customer</p>
+    </div>
+    <div class="quote-item">
+      <p class="quote-text">Braeden was very thorough and super friendly.</p>
+      <p class="quote-name">— Verified Customer</p>
+    </div>
+    <div class="quote-item">
+      <p class="quote-text">My seats look brand new, and the entire car feels fresh and spotless.</p>
+      <p class="quote-name">— Verified Customer</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE CONVENIENCE -->
+<section class="convenience">
+  <div class="conv-visual">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+      <circle cx="300" cy="300" r="4" fill="#F8F8F8"/>
+      <circle class="ring" cx="300" cy="300" r="60" stroke="rgba(248,248,248,.35)" fill="none" stroke-width="1"/>
+      <circle class="ring" cx="300" cy="300" r="130" stroke="rgba(248,248,248,.22)" fill="none" stroke-width="1"/>
+      <circle class="ring" cx="300" cy="300" r="200" stroke="rgba(248,248,248,.14)" fill="none" stroke-width="1"/>
+      <circle class="ring" cx="300" cy="300" r="270" stroke="rgba(248,248,248,.08)" fill="none" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="conv-copy">
+    <p class="eyebrow">Mobile Service</p>
+    <h2>We Come<br>To You.</h2>
+    <p>Schorr Shine brings professional-grade detailing directly to your home or workplace — no drop-off, no waiting room, no lost afternoon. Just a fully equipped setup that shows up on time and leaves your car better than it's looked in years.</p>
+    <div class="conv-label"><span class="dot"></span><span class="eyebrow">Serving Guilderland &amp; Surrounding Areas</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section-pad" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+
+    <div class="contact-row">
+      <p class="eyebrow">Phone</p>
+      <p class="value"><a href="tel:+15185437564">+1 (518) 543-7564</a></p>
+    </div>
+    <div class="contact-row">
+      <p class="eyebrow">Address</p>
+      <p class="value">52 Hiawatha Dr<small>Guilderland, NY 12084</small></p>
+    </div>
+    <div class="contact-row">
+      <p class="eyebrow">Hours</p>
+      <p class="value">Monday – Friday<small>5 PM – 9 PM</small>
+        Saturday<small>9 AM – 6 PM</small>
+        Sunday<small>Closed</small></p>
+    </div>
+    <div class="contact-row">
+      <p class="eyebrow">Email</p>
+      <p class="value"><a href="mailto:hello@schorrshine.com">hello@schorrshine.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <h2>Your Car<br>Deserves<br>Better.</h2>
+    <p>Book your next detail in under a minute.</p>
+    <a href="mailto:hello@schorrshine.com" class="btn-outline">Schedule Appointment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-logo">SCHORR<br>SHINE</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="tel:+15185437564">+1 (518) 543-7564</a>
+      <a href="mailto:hello@schorrshine.com">hello@schorrshine.com</a>
+      <a href="#">Guilderland, NY</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Schorr Shine. All rights reserved.</span>
+      <span>Mobile Detailing · Guilderland, NY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* nav solid on scroll */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start: 60, end: 99999,
+  onUpdate: self => nav.classList.toggle('solid', self.scroll() > 60)
+});
+
+/* hero: type separates, car reveals */
+gsap.to('#heroLine1', {
+  x: '-6vw', ease:'none',
+  scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+});
+gsap.to('#heroLine2', {
+  x: '6vw', ease:'none',
+  scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+});
+gsap.fromTo('#heroCar', {opacity:.9, scale:1}, {
+  opacity:.35, scale:1.08, ease:'none',
+  scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+});
+gsap.fromTo('.hero-content',{opacity:1},{opacity:0, y:-40, ease:'none',
+  scrollTrigger:{trigger:'.hero', start:'20% top', end:'bottom top', scrub:true}});
+
+/* service rows fade up */
+gsap.utils.toArray('.service-row').forEach((row,i)=>{
+  gsap.from(row, {
+    opacity:0, y:36, duration:1, ease:'power3.out',
+    scrollTrigger:{ trigger:row, start:'top 88%' }
+  });
+});
+
+/* horizontal showcase pin */
+const track = document.getElementById('showcaseTrack');
+function initShowcase(){
+  const scrollLength = track.scrollWidth - window.innerWidth;
+  gsap.to(track, {
+    x: -scrollLength, ease:'none',
+    scrollTrigger:{
+      trigger:'.showcase-pin', start:'top top', end:()=>'+='+scrollLength,
+      scrub:true, pin:true, invalidateOnRefresh:true
+    }
+  });
+}
+initShowcase();
+
+/* testimonials cinematic crossfade, pinned */
+const quotes = gsap.utils.toArray('.quote-item');
+ScrollTrigger.create({
+  trigger:'#testimonialPin', start:'top top', end:'+=200%', pin:true, scrub:true,
+  onUpdate:self=>{
+    const idx = Math.min(quotes.length-1, Math.floor(self.progress * quotes.length));
+    quotes.forEach((q,i)=>q.classList.toggle('active', i===idx));
+  }
+});
+
+/* expanding rings loop */
+gsap.utils.toArray('.ring').forEach((ring,i)=>{
+  gsap.fromTo(ring, {scale:0.6, opacity:0.9, transformOrigin:'300px 300px'}, {
+    scale:1, opacity:0, duration:3.2, ease:'power1.out', repeat:-1,
+    delay:i*0.6
+  });
+});
+
+/* contact rows */
+gsap.utils.toArray('.contact-row').forEach(row=>{
+  gsap.from(row, {opacity:0, y:24, duration:.9, ease:'power3.out',
+    scrollTrigger:{trigger:row, start:'top 90%'}});
+});
+
+/* generic fade-ups */
+gsap.utils.toArray('.cta h2, .cta p, .footer-logo').forEach(el=>{
+  gsap.from(el, {opacity:0, y:30, duration:1, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 90%'}});
+});
+
+window.addEventListener('resize', ()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
