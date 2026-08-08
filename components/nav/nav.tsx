@@ -24,6 +24,7 @@ export const Nav = ({ dictionary }: NavProps): ReactElement => {
       <div className="nav-links">
         <a href="#services">{nav.services}</a>
         <a href="#showcase">{nav.work}</a>
+        <a href="#about">{nav.about}</a>
         <a href="#contact">{nav.contact}</a>
         <a href={contact.phoneHref} className="btn-outline">
           {nav.bookNow}

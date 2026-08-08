@@ -7,6 +7,7 @@ export type Dictionary = {
   nav: {
     services: string;
     work: string;
+    about: string;
     contact: string;
     bookNow: string;
     ariaLabel: string;
@@ -52,6 +53,16 @@ export type Dictionary = {
     body: string;
     serving: string;
   };
+  about: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    paragraphs: string[];
+    quote: string;
+    closing: string[];
+    signOff: string;
+    imageAlt: string;
+  };
   contact: {
     title: string;
     phone: string;
@@ -69,6 +80,12 @@ export type Dictionary = {
     hoursSundayStatus: string;
     email: string;
     emailValue: string;
+    mapEyebrow: string;
+    mapLabel: string;
+    mapCta: string;
+    mapHref: string;
+    mapEmbedSrc: string;
+    mapTitle: string;
   };
   cta: {
     title: string;
@@ -79,6 +96,7 @@ export type Dictionary = {
     line1: string;
     line2: string;
     instagram: string;
+    instagramHref: string;
     location: string;
     copyright: string;
     tagline: string;
@@ -92,6 +110,7 @@ const en: Dictionary = {
   nav: {
     services: "Services",
     work: "Work",
+    about: "About",
     contact: "Contact",
     bookNow: "Book Now",
     ariaLabel: "Main navigation",
@@ -164,6 +183,24 @@ const en: Dictionary = {
     body: "Schorr Shine brings professional-grade detailing directly to your home or workplace — no drop-off, no waiting room, no lost afternoon. Just a fully equipped setup that shows up on time and leaves your car better than it's looked in years.",
     serving: "Serving Guilderland & Surrounding Areas",
   },
+  about: {
+    eyebrow: "About Schorr Shine",
+    title: "Hi, I'm Braeden.\nThis is my story.",
+    intro:
+      "I'm a 20 year old business owner and college student here in the Capital Region.",
+    paragraphs: [
+      "Detailing didn't start as a business for me, it started as something I did for myself. I've always loved taking care of my own vehicle, and there was something about putting in the hours and then stepping back to see the finished result that never got old. That feeling was always worth the work.",
+      'Eventually, other people started noticing. Friends and family kept asking me the same question: "Why don\'t you make a business out of this?" For a while I brushed it off. Then one day I stopped wondering and just did it. That\'s how Schorr Shine was born.',
+    ],
+    quote:
+      "Every car I detail carries my name on it. So I don't consider the job done until it's something I'd be proud to show off.",
+    closing: [
+      "When you book with Schorr Shine, you're not dealing with a big chain or a call center. You're working directly with me. Someone who genuinely cares how your car turns out, because I wouldn't want my car left dirty. I treat every vehicle like it's my own, and I bring the same obsessive attention to every detail.",
+      "Thanks for taking the time to learn a little about me, and for supporting a young, local business. I hope to see you (and your car) soon.",
+    ],
+    signOff: "— Braeden",
+    imageAlt: "Braeden, founder of Schorr Shine",
+  },
   contact: {
     title: "Contact",
     phone: "Phone",
@@ -180,7 +217,14 @@ const en: Dictionary = {
     hoursSunday: "Sunday",
     hoursSundayStatus: "Closed",
     email: "Email",
-    emailValue: "hello@schorrshine.com",
+    emailValue: "Schorrshine@gmail.com",
+    mapEyebrow: "Location",
+    mapLabel: "Guilderland, New York",
+    mapCta: "Open in Google Maps",
+    mapHref: "https://share.google/peep99wVBZmLdbCgs",
+    mapEmbedSrc:
+      "https://www.google.com/maps?q=52+Hiawatha+Dr,+Guilderland,+NY+12084&z=15&output=embed",
+    mapTitle: "Schorr Shine location map",
   },
   cta: {
     title: "Your Car\nDeserves\nBetter.",
@@ -191,6 +235,7 @@ const en: Dictionary = {
     line1: "SCHORR",
     line2: "SHINE",
     instagram: "Instagram",
+    instagramHref: "https://www.instagram.com/schorrshine/",
     location: "Guilderland, NY",
     copyright: "© 2026 Schorr Shine. All rights reserved.",
     tagline: "Mobile Detailing · Guilderland, NY",

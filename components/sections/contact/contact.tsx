@@ -22,8 +22,10 @@ export const Contact = ({ dictionary }: ContactProps): ReactElement => {
         <div className="contact-row">
           <p className="eyebrow">{contact.address}</p>
           <p className="value">
-            {contact.addressLine1}
-            <small>{contact.addressLine2}</small>
+            <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
+              {contact.addressLine1}
+              <small>{contact.addressLine2}</small>
+            </a>
           </p>
         </div>
         <div className="contact-row">
@@ -42,6 +44,34 @@ export const Contact = ({ dictionary }: ContactProps): ReactElement => {
           <p className="value">
             <a href={`mailto:${contact.emailValue}`}>{contact.emailValue}</a>
           </p>
+        </div>
+
+        <div className="contact-map">
+          <div className="contact-map-header">
+            <div>
+              <p className="eyebrow">{contact.mapEyebrow}</p>
+              <p className="contact-map-label">{contact.mapLabel}</p>
+            </div>
+            <a
+              href={contact.mapHref}
+              className="contact-map-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.mapCta}
+            </a>
+          </div>
+          <div className="contact-map-frame">
+            <iframe
+              className="contact-map-iframe"
+              src={contact.mapEmbedSrc}
+              title={contact.mapTitle}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <div className="contact-map-veil" aria-hidden="true" />
+          </div>
         </div>
       </div>
     </section>

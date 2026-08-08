@@ -22,7 +22,13 @@ export const Footer = ({ dictionary }: FooterProps): ReactElement => {
           />
         </a>
         <div className="footer-links">
-          <a href="#">{footer.instagram}</a>
+          <a
+            href={footer.instagramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {footer.instagram}
+          </a>
           <a href={contact.phoneHref}>{contact.phoneValue}</a>
           <a href={`mailto:${contact.emailValue}`}>{contact.emailValue}</a>
           <a href="#">{footer.location}</a>

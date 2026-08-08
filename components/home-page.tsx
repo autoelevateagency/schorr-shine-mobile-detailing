@@ -9,6 +9,7 @@ import { Services } from "@/components/sections/services/services";
 import { Showcase } from "@/components/sections/showcase/showcase";
 import { Testimonials } from "@/components/sections/testimonials/testimonials";
 import { Convenience } from "@/components/sections/convenience/convenience";
+import { About } from "@/components/sections/about/about";
 import { Contact } from "@/components/sections/contact/contact";
 import { Cta } from "@/components/sections/cta/cta";
 import { Footer } from "@/components/sections/footer/footer";
@@ -31,6 +32,7 @@ export const HomePage = ({ dictionary }: HomePageProps): ReactElement => {
         <Showcase dictionary={dictionary} />
         <Testimonials dictionary={dictionary} />
         <Convenience dictionary={dictionary} />
+        <About dictionary={dictionary} />
         <Contact dictionary={dictionary} />
         <Cta dictionary={dictionary} />
       </main>

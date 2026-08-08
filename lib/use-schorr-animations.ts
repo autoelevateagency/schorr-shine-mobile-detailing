@@ -171,22 +171,6 @@ export const useSchorrAnimations = (): void => {
           });
         }
 
-        const quotes = gsap.utils.toArray<HTMLElement>(".quote-item");
-        ScrollTrigger.create({
-          trigger: "#testimonialPin",
-          start: "top top",
-          end: isMobile ? "+=160%" : "+=200%",
-          pin: true,
-          scrub: true,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              quotes.length - 1,
-              Math.floor(self.progress * quotes.length),
-            );
-            quotes.forEach((q, i) => q.classList.toggle("active", i === idx));
-          },
-        });
-
         gsap.utils.toArray<SVGCircleElement>(".ring").forEach((ring, i) => {
           gsap.fromTo(
             ring,
