@@ -1010,6 +1010,38 @@ footer {
   transform: translateY(110%);
 }
 
+.js-reveal-ready .service-row,
+.js-reveal-ready .services-label,
+.js-reveal-ready .showcase-intro .eyebrow,
+.js-reveal-ready .showcase-intro h2,
+.js-reveal-ready .showcase-intro .showcase-sub,
+.js-reveal-ready .testimonial-heading .eyebrow,
+.js-reveal-ready .testimonial-heading h2,
+.js-reveal-ready .google-reviews,
+.js-reveal-ready .conv-copy .eyebrow,
+.js-reveal-ready .conv-copy h2,
+.js-reveal-ready .conv-copy > p,
+.js-reveal-ready .conv-label,
+.js-reveal-ready .about-photo,
+.js-reveal-ready .about-copy .eyebrow,
+.js-reveal-ready .about-title,
+.js-reveal-ready .about-intro,
+.js-reveal-ready .about-body,
+.js-reveal-ready .about-quote,
+.js-reveal-ready .about-signoff,
+.js-reveal-ready .contact > .wrap > h2,
+.js-reveal-ready .contact-row,
+.js-reveal-ready .contact-map-header,
+.js-reveal-ready .contact-map-frame,
+.js-reveal-ready .cta h2,
+.js-reveal-ready .cta p,
+.js-reveal-ready .cta .btn-solid,
+.js-reveal-ready .footer-logo,
+.js-reveal-ready .footer-links,
+.js-reveal-ready .footer-bottom {
+  opacity: 0;
+}
+
 /* ---------- mobile ≤640px ---------- */
 @media (max-width: 640px) {
   .wrap {
@@ -1017,25 +1049,45 @@ footer {
   }
 
   .nav {
-    padding: 10px 18px;
-    gap: 12px;
+    padding: 10px 14px;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
   .nav.solid {
-    padding: 8px 18px;
+    padding: 8px 14px;
+  }
+
+  .nav-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 112px);
   }
 
   .nav-logo-img {
-    height: 50px;
-    max-width: min(280px, 70vw);
+    height: 42px;
+    max-width: 100%;
   }
 
   .nav-links {
     gap: 0;
+    flex-shrink: 0;
   }
 
   .nav-links a:not(.btn-outline) {
     display: none;
+  }
+
+  .nav-links .btn-outline {
+    padding: 10px 14px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .btn-outline {
@@ -1332,5 +1384,37 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .js-reveal-ready .service-row,
+  .js-reveal-ready .services-label,
+  .js-reveal-ready .showcase-intro .eyebrow,
+  .js-reveal-ready .showcase-intro h2,
+  .js-reveal-ready .showcase-intro .showcase-sub,
+  .js-reveal-ready .testimonial-heading .eyebrow,
+  .js-reveal-ready .testimonial-heading h2,
+  .js-reveal-ready .google-reviews,
+  .js-reveal-ready .conv-copy .eyebrow,
+  .js-reveal-ready .conv-copy h2,
+  .js-reveal-ready .conv-copy > p,
+  .js-reveal-ready .conv-label,
+  .js-reveal-ready .about-photo,
+  .js-reveal-ready .about-copy .eyebrow,
+  .js-reveal-ready .about-title,
+  .js-reveal-ready .about-intro,
+  .js-reveal-ready .about-body,
+  .js-reveal-ready .about-quote,
+  .js-reveal-ready .about-signoff,
+  .js-reveal-ready .contact > .wrap > h2,
+  .js-reveal-ready .contact-row,
+  .js-reveal-ready .contact-map-header,
+  .js-reveal-ready .contact-map-frame,
+  .js-reveal-ready .cta h2,
+  .js-reveal-ready .cta p,
+  .js-reveal-ready .cta .btn-solid,
+  .js-reveal-ready .footer-logo,
+  .js-reveal-ready .footer-links,
+  .js-reveal-ready .footer-bottom {
+    opacity: 1 !important;
   }
 }
