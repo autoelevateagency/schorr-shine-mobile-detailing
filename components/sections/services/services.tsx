@@ -16,8 +16,14 @@ export const Services = ({ dictionary }: ServicesProps): ReactElement => {
           {services.items.map((item) => (
             <div className="service-row" key={item.num}>
               <span className="service-num">{item.num}</span>
-              <h3 className="service-name">{item.name}</h3>
-              <p className="service-desc">{item.desc}</p>
+              <div className="service-copy">
+                <h3 className="service-name">{item.name}</h3>
+                <p className="service-desc">{item.desc}</p>
+              </div>
+              <div className="service-price">
+                <span className="service-price-label">{services.priceLabel}</span>
+                <span className="service-price-value">{item.price}</span>
+              </div>
             </div>
           ))}
         </div>

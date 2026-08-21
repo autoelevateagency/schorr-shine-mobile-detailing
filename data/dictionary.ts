@@ -23,9 +23,11 @@ export type Dictionary = {
   };
   services: {
     label: string;
+    priceLabel: string;
     items: Array<{
       num: string;
       name: string;
+      price: string;
       desc: string;
     }>;
   };
@@ -126,21 +128,25 @@ const en: Dictionary = {
   },
   services: {
     label: "SERVICES",
+    priceLabel: "Starting at",
     items: [
       {
         num: "01",
-        name: "Interior Detailing",
+        name: "Interior Detail",
+        price: "$249.99+",
         desc: "Deep extraction, leather conditioning, every panel by hand.",
       },
       {
         num: "02",
         name: "Exterior Detail",
+        price: "$189.99+",
         desc: "Foam wash, clay treatment, and a finish that holds a reflection.",
       },
       {
         num: "03",
-        name: "Paint Protection",
-        desc: "Ceramic coatings and sealants built for the long term.",
+        name: "Full Detail",
+        price: "$324.99+",
+        desc: "Interior and exterior, finished as one complete package.",
       },
     ],
   },
