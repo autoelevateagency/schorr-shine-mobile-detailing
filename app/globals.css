@@ -33,7 +33,6 @@
 
 html {
   background: var(--bg);
-  overflow-x: hidden;
 }
 
 body {
@@ -41,7 +40,7 @@ body {
   color: var(--white);
   font-family: var(--font-body), sans-serif;
   font-weight: 400;
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
